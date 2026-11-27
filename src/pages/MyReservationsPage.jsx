@@ -1,0 +1,105 @@
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Link, useLocation } from 'react-router-dom';
+import CancelReservationButton from '../components/CancelReservationButton.jsx';
+import Feedback from '../components/Feedback.jsx';
+import StatusBadge from '../components/StatusBadge.jsx';
+import { getMyReservations } from '../services/reservationService.js';
+import { queryKeys } from '../services/queryKeys.js';
+import { getId, getErrorMessage } from '../utils/apiHelpers.js';
+import { formatDateTime, STATUTS_RESERVATION } from '../utils/labels.js';
+
+function displayName(value) {
+  if (!value) return '—';
+  return typeof value === 'object' ? value.nom ?? value.reference ?? '—' : value;
+}
+
+export default function MyReservationsPage() {
+  const location = useLocation();
+  const [statut, setStatut] = useState('');
+  const { data: reservations = [], isPending, isError, error, refetch } = useQuery({
+    queryKey: queryKeys.mesReservations,
+    queryFn: getMyReservations,
+  });
+
+  const visibleReservations = useMemo(() => {
+    const filtered = statut
+      ? reservations.filter((item) => item.statut === statut)
+      : reservations;
+    return [...filtered].sort(
+      (a, b) => new Date(b.dateDebut) - new Date(a.dateDebut),
+    );
+  }, [reservations, statut]);
+
+  return (
+    <section className="card">
+      <p className="eyebrow">Espace Client</p>
+      <h1>Mes réservations</h1>
+
+      {location.state?.success && (
+        <Feedback variant="success" title="Votre réservation a bien été enregistrée.">
+          Le statut définitif est confirmé par l’API.
+        </Feedback>
+      )}
+
+      <div className="filters">
+        <div>
+          <label htmlFor="status-filter">Filtrer par statut</label>
+          <select
+            id="status-filter"
+            className="search-input"
+            value={statut}
+            onChange={(event) => setStatut(event.target.value)}
+          >
+            <option value="">Tous les statuts</option>
+            {Object.entries(STATUTS_RESERVATION).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {isPending && <Feedback variant="loading" title="Chargement de vos réservations…" />}
+      {isError && (
+        <Feedback variant="error" title="Impossible de charger vos réservations.">
+          {getErrorMessage(error)}
+          <button type="button" className="button button-ghost" onClick={() => refetch()}>
+            Réessayer
+          </button>
+        </Feedback>
+      )}
+      {!isPending && !isError && visibleReservations.length === 0 && (
+        <Feedback variant="empty" title="Aucune réservation à afficher." />
+      )}
+
+      <div className="reservation-list">
+        {visibleReservations.map((reservation) => (
+          <article className="reservation-card" key={getId(reservation)}>
+            <div className="item-card-header">
+              <h2>{displayName(reservation.materielId)}</h2>
+              <StatusBadge value={reservation.statut} />
+            </div>
+            <p className="muted">{displayName(reservation.magasinId)}</p>
+            <p>Début : {formatDateTime(reservation.dateDebut)}</p>
+            <p>Fin prévue : {formatDateTime(reservation.dateFin)}</p>
+            <div className="form-actions">
+              <Link
+                className="button button-ghost button-small"
+                to={`/client/reservations/${getId(reservation)}`}
+              >
+                Voir le détail
+              </Link>
+              <CancelReservationButton
+                reservationId={getId(reservation)}
+                statut={reservation.statut}
+                dateDebut={reservation.dateDebut}
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

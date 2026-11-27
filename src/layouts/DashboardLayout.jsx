@@ -18,6 +18,7 @@ export default function DashboardLayout() {
 
   if (user.role === ROLES.CLIENT) {
     navItems.push({ to: '/client/magasins', label: 'Magasins' });
+    navItems.push({ to: '/client/reservations', label: 'Mes réservations' });
   }
 
   return (
