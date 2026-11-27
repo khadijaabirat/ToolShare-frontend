@@ -1,23 +1,62 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import AuthProvider from './context/AuthProvider.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import PublicLayout from './layouts/PublicLayout.jsx';
+import DashboardLayout from './layouts/DashboardLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import AccessDeniedPage from './pages/AccessDeniedPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import ClientHomePage from './pages/ClientHomePage.jsx';
+import ManagerHomePage from './pages/ManagerHomePage.jsx';
+import AdminHomePage from './pages/AdminHomePage.jsx';
+import { ROLES } from './utils/roles.js';
 
-// Le routeur choisit quel composant afficher selon l'adresse dans le navigateur.
-// Les routes imbriquées dans <Route element={<PublicLayout />}> partagent le même menu.
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<PublicLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="login" element={<LoginPage />} />
-          <Route path="acces-refuse" element={<AccessDeniedPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          {/* Routes publiques */}
+          <Route element={<PublicLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="acces-refuse" element={<AccessDeniedPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+
+          {/* Routes privées : cette première garde exige une connexion */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<DashboardLayout />}>
+              {/* Chaque espace vérifie en plus le rôle */}
+              <Route
+                path="client"
+                element={
+                  <ProtectedRoute allowedRoles={[ROLES.CLIENT]}>
+                    <ClientHomePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="manager"
+                element={
+                  <ProtectedRoute allowedRoles={[ROLES.MANAGER]}>
+                    <ManagerHomePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="admin"
+                element={
+                  <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+                    <AdminHomePage />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+          </Route>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

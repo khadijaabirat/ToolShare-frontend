@@ -1,0 +1,51 @@
+import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/authContext.js';
+import { ROLES, homeForRole } from '../utils/roles.js';
+
+// Coquille commune aux trois espaces. Le menu sera enrichi à chaque étape.
+export default function DashboardLayout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login', { replace: true });
+  }
+
+  const navItems = [
+    { to: homeForRole(user.role), label: 'Tableau de bord' },
+  ];
+
+  return (
+    <div className="dashboard-shell">
+      <header className="dashboard-header">
+        <Link className="brand" to="/">
+          Tool<span>Share</span>
+        </Link>
+        <div className="user-info">
+          <span className="badge">{user.role}</span>
+          <span>{user.prenom} {user.nom}</span>
+          <button type="button" className="button button-ghost" onClick={handleLogout}>
+            Déconnexion
+          </button>
+        </div>
+      </header>
+
+      <div className="dashboard-body">
+        <nav className="dashboard-nav" aria-label="Navigation de l’espace">
+          {navItems.map((item) => (
+            <Link key={item.to} to={item.to}>
+              {item.label}
+            </Link>
+          ))}
+          {user.role === ROLES.ADMIN && (
+            <span className="nav-hint">Magasins et utilisateurs · étape 8</span>
+          )}
+        </nav>
+        <main className="dashboard-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
