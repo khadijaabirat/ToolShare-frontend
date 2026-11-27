@@ -26,6 +26,13 @@ export default function DashboardLayout() {
     navItems.push({ to: '/manager/reservations', label: 'Réservations' });
   }
 
+  if (user.role === ROLES.ADMIN) {
+    navItems.push({ to: '/admin/magasins', label: 'Magasins' });
+    navItems.push({ to: '/admin/utilisateurs', label: 'Utilisateurs' });
+    navItems.push({ to: '/admin/materiels', label: 'Matériel' });
+    navItems.push({ to: '/admin/reservations', label: 'Réservations' });
+  }
+
   return (
     <div className="dashboard-shell">
       <header className="dashboard-header">
@@ -48,9 +55,6 @@ export default function DashboardLayout() {
               {item.label}
             </Link>
           ))}
-          {user.role === ROLES.ADMIN && (
-            <span className="nav-hint">Magasins et utilisateurs · étape 8</span>
-          )}
         </nav>
         <main className="dashboard-content">
           <Outlet />

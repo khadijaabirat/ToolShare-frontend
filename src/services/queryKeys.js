@@ -2,6 +2,8 @@
 // Quand on modifie une donnée, on invalide sa clé pour rafraîchir l'écran.
 export const queryKeys = {
   magasins: ['magasins'],
+  allMagasins: ['magasins', 'all'],
+  users: ['users'],
   magasin: (id) => ['magasin', id],
   catalogue: (magasinId) => ['catalogue', magasinId],
   materials: (isActive) => ['materials', isActive],

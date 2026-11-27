@@ -13,7 +13,8 @@ function displayName(value) {
   return typeof value === 'object' ? value.nom ?? value.reference ?? '—' : value;
 }
 
-export default function ManagerReservationDetailPage() {
+// Page de détail partagée par le Manager et l'Administrateur.
+export default function BackOfficeReservationDetailPage({ backTo, title }) {
   const { reservationId } = useParams();
   const { data: reservations = [], isPending, isError, error } = useQuery({
     queryKey: queryKeys.reservations({}),
@@ -36,8 +37,8 @@ export default function ManagerReservationDetailPage() {
 
   return (
     <section className="card form-card-wide">
-      <Link to="/manager/reservations">← Réservations du magasin</Link>
-      <p className="eyebrow">Détail</p>
+      <Link to={backTo}>← Retour aux réservations</Link>
+      <p className="eyebrow">{title}</p>
       <h1>{displayName(reservation.materielId)}</h1>
       <p>
         <StatusBadge value={reservation.statut} />

@@ -1,4 +1,5 @@
 export function getId(item) {
+  if (typeof item === 'string') return item;
   return item?.id ?? item?._id;
 }
 

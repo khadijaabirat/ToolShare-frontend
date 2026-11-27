@@ -16,8 +16,12 @@ import ReservationDetailPage from './pages/ReservationDetailPage.jsx';
 import ManagerDashboardPage from './pages/ManagerDashboardPage.jsx';
 import ManagerMaterialsPage from './pages/ManagerMaterialsPage.jsx';
 import ManagerReservationsPage from './pages/ManagerReservationsPage.jsx';
-import ManagerReservationDetailPage from './pages/ManagerReservationDetailPage.jsx';
-import AdminHomePage from './pages/AdminHomePage.jsx';
+import BackOfficeReservationDetailPage from './pages/BackOfficeReservationDetailPage.jsx';
+import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
+import AdminStoresPage from './pages/AdminStoresPage.jsx';
+import AdminUsersPage from './pages/AdminUsersPage.jsx';
+import AdminMaterialsPage from './pages/AdminMaterialsPage.jsx';
+import AdminReservationsPage from './pages/AdminReservationsPage.jsx';
 import { ROLES } from './utils/roles.js';
 
 export default function App() {
@@ -58,7 +62,12 @@ export default function App() {
                 <Route path="reservations" element={<ManagerReservationsPage />} />
                 <Route
                   path="reservations/:reservationId"
-                  element={<ManagerReservationDetailPage />}
+                  element={
+                    <BackOfficeReservationDetailPage
+                      backTo="/manager/reservations"
+                      title="Détail de la réservation du magasin"
+                    />
+                  }
                 />
               </Route>
 
@@ -66,7 +75,20 @@ export default function App() {
                 path="admin"
                 element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}
               >
-                <Route index element={<AdminHomePage />} />
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="magasins" element={<AdminStoresPage />} />
+                <Route path="utilisateurs" element={<AdminUsersPage />} />
+                <Route path="materiels" element={<AdminMaterialsPage />} />
+                <Route path="reservations" element={<AdminReservationsPage />} />
+                <Route
+                  path="reservations/:reservationId"
+                  element={
+                    <BackOfficeReservationDetailPage
+                      backTo="/admin/reservations"
+                      title="Détail de la réservation"
+                    />
+                  }
+                />
               </Route>
             </Route>
           </Route>

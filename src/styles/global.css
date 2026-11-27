@@ -413,6 +413,33 @@ h2 {
   }
 }
 
+/* --- Administration --- */
+.admin-form {
+  width: min(100%, 640px);
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #f8fafc;
+}
+
+.admin-form h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.assign-block {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  max-width: 320px;
+}
+
+.assign-block label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 /* --- Tableaux de bord --- */
 .stats-grid {
   display: grid;
