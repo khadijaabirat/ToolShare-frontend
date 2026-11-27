@@ -93,6 +93,22 @@ try{
 next(error);
 }
 }
+async function enregistrerRemise(req, res, next){
+try{
+    const id = req.params.id;
+    const user = req.user;
+    const reservation = await reservationService.enregistrerRemise(id, user);
+
+    res.status(200).json({
+        success:true,
+        message:'la remise est enregistrée avec succès',
+        data:reservation
+    });
+}catch(error){
+next(error);
+}
+}
+
 module.exports={
-    Create, getMyReservations,annulerReservation,getReservations,enregistrerRetour
+    Create, getMyReservations,annulerReservation,getReservations,enregistrerRetour,enregistrerRemise
 }

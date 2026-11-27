@@ -81,6 +81,28 @@ async getreservationsWithFilter(user,filter){
   }
 }
 
+async enregistrerRemise(reservationId,user){
+    const reservation= await reservationRepository.getReservation(reservationId);
+    if(!reservation){
+        const err = new Error('la reservation introuvable');
+        err.statusCode=404;
+        throw err;
+    }
+    if(user.role==='Gestionnaire'){
+        if(user.magasinId?.toString()!==reservation.magasinId?.toString()){
+            const err = new Error('impossible de modifier cette reservation ');
+            err.statusCode=403;
+            throw err;
+        }
+    }
+    if(reservation.statut!=='CONFIRMEE'){
+        const err = new Error('impossible de modifier cette reservation ');
+        err.statusCode=403;
+        throw err;
+    }
+    return await reservationRepository.enregistrerRemise(reservationId, new Date());
+}
+
 async enregistrerRetour(reservationId,user,etatRetour){
      if(!etatRetour){
         const err = new Error('etat obligatoire');

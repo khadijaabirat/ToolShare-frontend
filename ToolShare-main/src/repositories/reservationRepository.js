@@ -41,6 +41,14 @@ return await Reservation.findById(id);
    }
 
 
+   async enregistrerRemise(id, dateSortie) {
+     return await Reservation.findByIdAndUpdate(
+         id,
+         { statut: 'EN_COURS', dateReelleSortie: dateSortie },
+         { new: true, runValidators: true }
+     );
+   }
+
    async enregistrerRetour(id, { dateReelleRetour, date, etatRetour, statut, status }) {
     const dateToSave = dateReelleRetour || date || new Date();
     const statutToSave = statut || status || 'DISPONIBLE';
