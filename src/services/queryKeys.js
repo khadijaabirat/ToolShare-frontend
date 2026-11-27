@@ -1,0 +1,9 @@
+// Des clés stables pour le cache React Query.
+// Quand on modifie une donnée, on invalide sa clé pour rafraîchir l'écran.
+export const queryKeys = {
+  magasins: ['magasins'],
+  magasin: (id) => ['magasin', id],
+  catalogue: (magasinId) => ['catalogue', magasinId],
+  mesReservations: ['reservations', 'my'],
+  reservations: (filters) => ['reservations', filters],
+};

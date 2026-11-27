@@ -1,8 +1,12 @@
+export function getId(item) {
+  return item?.id ?? item?._id;
+}
+
 // Le backend n'est pas homogène : login/profile renvoient "id", les listes "_id".
 // Cette fonction garantit un identifiant unique côté frontend.
 export function normalizeUser(user = {}) {
   return {
-    id: user.id ?? user._id,
+    id: getId(user),
     nom: user.nom ?? '',
     prenom: user.prenom ?? '',
     email: user.email ?? '',

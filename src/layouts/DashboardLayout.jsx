@@ -16,6 +16,10 @@ export default function DashboardLayout() {
     { to: homeForRole(user.role), label: 'Tableau de bord' },
   ];
 
+  if (user.role === ROLES.CLIENT) {
+    navItems.push({ to: '/client/magasins', label: 'Magasins' });
+  }
+
   return (
     <div className="dashboard-shell">
       <header className="dashboard-header">

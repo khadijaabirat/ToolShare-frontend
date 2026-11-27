@@ -8,6 +8,8 @@ import LoginPage from './pages/LoginPage.jsx';
 import AccessDeniedPage from './pages/AccessDeniedPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import ClientHomePage from './pages/ClientHomePage.jsx';
+import StoresPage from './pages/StoresPage.jsx';
+import StoreDetailPage from './pages/StoreDetailPage.jsx';
 import ManagerHomePage from './pages/ManagerHomePage.jsx';
 import AdminHomePage from './pages/AdminHomePage.jsx';
 import { ROLES } from './utils/roles.js';
@@ -28,31 +30,29 @@ export default function App() {
           {/* Routes privées : cette première garde exige une connexion */}
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
-              {/* Chaque espace vérifie en plus le rôle */}
+              {/* Chaque espace vérifie en plus le rôle, puis imbrique ses pages */}
               <Route
                 path="client"
-                element={
-                  <ProtectedRoute allowedRoles={[ROLES.CLIENT]}>
-                    <ClientHomePage />
-                  </ProtectedRoute>
-                }
-              />
+                element={<ProtectedRoute allowedRoles={[ROLES.CLIENT]} />}
+              >
+                <Route index element={<ClientHomePage />} />
+                <Route path="magasins" element={<StoresPage />} />
+                <Route path="magasins/:magasinId" element={<StoreDetailPage />} />
+              </Route>
+
               <Route
                 path="manager"
-                element={
-                  <ProtectedRoute allowedRoles={[ROLES.MANAGER]}>
-                    <ManagerHomePage />
-                  </ProtectedRoute>
-                }
-              />
+                element={<ProtectedRoute allowedRoles={[ROLES.MANAGER]} />}
+              >
+                <Route index element={<ManagerHomePage />} />
+              </Route>
+
               <Route
                 path="admin"
-                element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
-                    <AdminHomePage />
-                  </ProtectedRoute>
-                }
-              />
+                element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}
+              >
+                <Route index element={<AdminHomePage />} />
+              </Route>
             </Route>
           </Route>
         </Routes>
