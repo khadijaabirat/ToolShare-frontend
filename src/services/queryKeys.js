@@ -4,6 +4,8 @@ export const queryKeys = {
   magasins: ['magasins'],
   magasin: (id) => ['magasin', id],
   catalogue: (magasinId) => ['catalogue', magasinId],
+  materials: (isActive) => ['materials', isActive],
+  allReservations: ['reservations'],
   mesReservations: ['reservations', 'my'],
   reservations: (filters) => ['reservations', filters],
 };

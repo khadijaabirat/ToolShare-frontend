@@ -21,6 +21,11 @@ export default function DashboardLayout() {
     navItems.push({ to: '/client/reservations', label: 'Mes réservations' });
   }
 
+  if (user.role === ROLES.MANAGER) {
+    navItems.push({ to: '/manager/materiels', label: 'Matériel' });
+    navItems.push({ to: '/manager/reservations', label: 'Réservations' });
+  }
+
   return (
     <div className="dashboard-shell">
       <header className="dashboard-header">

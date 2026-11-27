@@ -22,6 +22,11 @@ export async function getReservations(filters = {}) {
   return data.data;
 }
 
+export async function handoverReservation(id) {
+  const { data } = await api.post(`/reservations/${id}/handover`);
+  return data.data;
+}
+
 export async function returnReservation(id, etatRetour) {
   const { data } = await api.post(`/reservations/${id}/return`, { etatRetour });
   return data.data;

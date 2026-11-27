@@ -413,6 +413,64 @@ h2 {
   }
 }
 
+/* --- Tableaux de bord --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.stat-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #f8fafc;
+}
+
+.stat-card strong {
+  font-size: 1.8rem;
+  color: var(--color-primary);
+}
+
+.stat-card span {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.manager-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+}
+
+.return-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.return-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.return-form .search-input {
+  width: auto;
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .return-form {
+    justify-content: flex-start;
+  }
+}
+
 /* --- Recherche, listes et états --- */
 .search-field,
 .filters label {

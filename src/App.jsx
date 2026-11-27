@@ -13,7 +13,10 @@ import StoreDetailPage from './pages/StoreDetailPage.jsx';
 import ReservationPage from './pages/ReservationPage.jsx';
 import MyReservationsPage from './pages/MyReservationsPage.jsx';
 import ReservationDetailPage from './pages/ReservationDetailPage.jsx';
-import ManagerHomePage from './pages/ManagerHomePage.jsx';
+import ManagerDashboardPage from './pages/ManagerDashboardPage.jsx';
+import ManagerMaterialsPage from './pages/ManagerMaterialsPage.jsx';
+import ManagerReservationsPage from './pages/ManagerReservationsPage.jsx';
+import ManagerReservationDetailPage from './pages/ManagerReservationDetailPage.jsx';
 import AdminHomePage from './pages/AdminHomePage.jsx';
 import { ROLES } from './utils/roles.js';
 
@@ -50,7 +53,13 @@ export default function App() {
                 path="manager"
                 element={<ProtectedRoute allowedRoles={[ROLES.MANAGER]} />}
               >
-                <Route index element={<ManagerHomePage />} />
+                <Route index element={<ManagerDashboardPage />} />
+                <Route path="materiels" element={<ManagerMaterialsPage />} />
+                <Route path="reservations" element={<ManagerReservationsPage />} />
+                <Route
+                  path="reservations/:reservationId"
+                  element={<ManagerReservationDetailPage />}
+                />
               </Route>
 
               <Route
