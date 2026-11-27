@@ -10,6 +10,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import ClientHomePage from './pages/ClientHomePage.jsx';
 import StoresPage from './pages/StoresPage.jsx';
 import StoreDetailPage from './pages/StoreDetailPage.jsx';
+import ReservationPage from './pages/ReservationPage.jsx';
 import ManagerHomePage from './pages/ManagerHomePage.jsx';
 import AdminHomePage from './pages/AdminHomePage.jsx';
 import { ROLES } from './utils/roles.js';
@@ -38,6 +39,7 @@ export default function App() {
                 <Route index element={<ClientHomePage />} />
                 <Route path="magasins" element={<StoresPage />} />
                 <Route path="magasins/:magasinId" element={<StoreDetailPage />} />
+                <Route path="reserver/:materielId" element={<ReservationPage />} />
               </Route>
 
               <Route

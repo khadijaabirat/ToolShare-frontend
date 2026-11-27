@@ -133,6 +133,18 @@ export default function StoreDetailPage() {
             <p className="reference">Réf. {item.reference}</p>
             <p className="muted">{item.categorie}</p>
             <p>{item.description || 'Aucune description.'}</p>
+            {item.statut === 'DISPONIBLE' ? (
+              <Link
+                className="button button-primary button-small"
+                to={`/client/reserver/${getId(item)}?magasinId=${magasinId}`}
+              >
+                Réserver
+              </Link>
+            ) : (
+              <button type="button" className="button button-ghost button-small" disabled>
+                Indisponible
+              </button>
+            )}
           </article>
         ))}
       </div>
