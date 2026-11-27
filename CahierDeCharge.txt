@@ -1,0 +1,273 @@
+Contexte du projet
+ToolShare est une entreprise spécialisée dans la mise à disposition de matériel professionnel et technique à travers plusieurs magasins.
+
+Après le développement d'une API REST lors du Sprint 2, l'entreprise souhaite désormais proposer une application web moderne et responsive avec React.js, permettant aux différents utilisateurs d'accéder aux services de la plateforme depuis un navigateur.
+
+L'application doit proposer trois espaces distincts :
+
+Client : consulter les magasins et le matériel, effectuer des réservations et suivre leur historique.
+Manager : gérer le matériel et les réservations de son magasin, enregistrer les remises et les retours.
+Administrateur : superviser les magasins, les utilisateurs, les managers et les réservations.
+L'application doit communiquer avec l'API REST existante à l'aide d'Axios et de React Query, utiliser React Router pour la navigation et Context API pour la gestion des informations de session.
+
+Le projet comprend également les tests automatisés, la sécurité côté client et la conteneurisation avec deux images Docker distinctes : une pour le frontend React et une pour le backend Node.js/Express.
+
+Une pipeline CI/CD avec GitHub Actions est obligatoire. Elle doit exécuter les vérifications de qualité, les tests et le build, puis construire et publier automatiquement les deux images Docker sur Docker Hub après validation de la branche main.
+
+Fonctionnalités optionnelles : utilisation de Redux Toolkit et mise en place d'une pipeline de déploiement automatique sur Render après chaque push ou merge dans main.
+
+Le cahier des charges détaillé, les règles métier, les contraintes techniques, les modalités d'évaluation, les livrables et les critères de performance figurent dans le document joint.
+
+Durée : 70 heures, réparties sur deux semaines, du lundi 23 novembre au vendredi 4 décembre 2026.
+
+Modalités pédagogiques
+Durée : 70 heures, réparties sur 10 jours ouvrés (2 semaines).
+
+Date d'assignation : lundi 23 novembre 2026.
+
+Date limite de rendu : vendredi 4 décembre 2026 à 23h59.
+
+Organisation : travail individuel.
+
+Projet de départ : API REST ToolShare développée au Sprint 2.
+
+Débriefing : 40 minutes par apprenant.
+
+Organisation du travail : planification des tâches sur Jira, conception des interfaces sur Figma, développement React, intégration avec l'API backend, tests automatisés, conteneurisation et mise en place de la pipeline CI/CD.
+
+Les fonctionnalités optionnelles (Redux Toolkit et déploiement automatique sur Render) ne conditionnent pas la validation du brief.
+
+Modalités d'évaluation
+**1. Quiz technique — 10 minutes**
+**2. Mise en situation pratique — 10 minutes**
+**3. Présentation du projet en français — 5 minutes**
+**4. Démonstration fonctionnelle — 5 minutes**
+**5. Code Review — 5 minutes**
+Critères de performance
+**1. Planification et conception**
+Les tâches sont organisées dans Jira avec des échéances cohérentes. Les maquettes Figma représentent les principaux parcours et respectent une charte graphique commune.
+**2. Architecture React**
+Les pages, composants réutilisables, layouts, services API et éléments de gestion de l'état sont organisés de manière claire, sans duplication inutile.
+**3. Hooks et gestion de l'état**
+useState, useEffect et useContext sont utilisés correctement. Le lifting state et useMemo sont appliqués lorsque les besoins le justifient.
+**4. Communication avec l'API et gestion du cache**
+Les appels HTTP utilisent Axios. React Query gère la récupération des données, les états de chargement, les erreurs, les mutations et l'invalidation du cache après les modifications.
+**5. Navigation et gestion des rôles**
+Les routes publiques, privées, imbriquées et paramétrées fonctionnent. Les redirections respectent l'authentification et les rôles des utilisateurs.
+**6. Parcours Client**
+Le client peut consulter les magasins et le matériel, effectuer une réservation et consulter son historique. Les conflits de réservation sont correctement traités.
+**7. Parcours Manager et Administrateur**
+Le manager accède uniquement aux données de son magasin et peut gérer les remises et les retours autorisés. L'administrateur dispose des fonctionnalités de supervision prévues.
+**8. Validation et sécurité**
+Les formulaires contrôlent les données saisies. Les contenus utilisateurs ne sont pas exécutés comme du HTML. Les erreurs 401 et 403 sont traitées correctement et aucun secret n'est exposé.
+**9. Tests automatisés**
+Les tests vérifient les principaux parcours utilisateurs, avec des cas de réussite et d'échec. Les réponses API sont simulées et les tests sont reproductibles.
+**10. Docker**
+Deux images applicatives distinctes sont construites pour le frontend React et le backend Node.js/Express. Les services fonctionnent ensemble avec Docker Compose et communiquent correctement avec MongoDB.
+**11. Intégration continue (CI)**
+GitHub Actions exécute automatiquement ESLint, les tests et le build. Une erreur entraîne l'échec du workflow.
+**12. Livraison continue (CD)**
+Après un push valide sur `main`, les images Docker frontend et backend sont construites et publiées automatiquement dans deux repositories Docker Hub distincts, avec les tags `latest` et un tag correspondant au commit.
+**13. Documentation**
+Le README présente les étapes nécessaires pour installer, configurer, tester et lancer le projet, ainsi que le fonctionnement de Docker et de la pipeline CI/CD.
+**14. Maîtrise des connaissances**
+Les réponses au quiz montrent une compréhension des concepts React, des Hooks, du routage, des appels API, des tests, de Docker et de la CI/CD.
+Ressources
+Description de Brief
+
+BRIEF 03  /  SPRINT 3
+ToolShare
+Plateforme React de réservation et de gestion de matériel professionnel
+PÉRIODE
+DURÉE
+ORGANISATION
+LIVRAISON
+23/11 → 04/12/2026
+70 h · 10 jours
+Individuel
+04/12/2026 · 23h59
+
+
+1. Description courte
+Développer une application React responsive connectée à l’API REST ToolShare du Sprint 2. Les clients réservent le matériel, les managers supervisent leur magasin et les administrateurs pilotent la plateforme. Le projet inclut les Hooks React, le routage, Axios, React Query, Context API, les tests, Docker et une pipeline CI/CD obligatoire publiant deux images sur Docker Hub.
+2. Contexte du projet
+ToolShare est une entreprise de mise à disposition de matériel professionnel et technique, réparti entre plusieurs magasins. Une API REST, développée au Sprint 2, centralise les magasins, les équipements, les utilisateurs et les réservations. Elle gère l’authentification et les règles d’accès selon trois profils : Administrateur, Manager et Client.
+Les opérations sont aujourd’hui accessibles essentiellement via des outils techniques. ToolShare souhaite offrir une interface web claire, responsive et fiable, permettant à chaque profil de suivre ses activités depuis un navigateur. Les données et autorisations sont celles de l’API existante ; les fonctionnalités frontend doivent respecter ses contrats et les règles métier décrites ci-dessous.
+3. Fonctionnalités attendues
+3.1. Accès, comptes et navigation
+Page de connexion commune ; redirection vers l’espace adapté au rôle ; déconnexion et gestion de session.
+Routes publiques, routes privées et routes imbriquées ; liens internes, paramètres dynamiques, redirections et page 404.
+Page « Accès refusé » lorsqu’un utilisateur tente d’ouvrir un espace interdit.
+Aucune inscription publique : les comptes sont créés par les profils autorisés selon l’API existante.
+3.2. Espace Client
+Consultation des magasins et de leurs catalogues de matériel, avec pages de détail.
+Recherche, filtres et pagination des résultats lorsque nécessaire.
+Formulaire de réservation : matériel, magasin, date/heure de début et durée ; récapitulatif avant confirmation.
+Contrôle de disponibilité réalisé par l’API ; affichage explicite des conflits et des erreurs.
+Espace « Mes réservations » : détails, filtres par statut et annulation lorsque les règles le permettent.
+3.3. Espace Manager
+Tableau de bord de son magasin : matériels, réservations, emprunts en cours et retours à traiter selon les données disponibles.
+Consultation et gestion du matériel de son magasin dans les limites autorisées par l’API.
+Recherche et filtrage des réservations du magasin ; accès à leurs détails.
+Enregistrement de la remise d’un équipement et du retour ; saisie des informations de retard ou dommages lorsque l’API les prévoit.
+Aucune visibilité ni action sur les réservations d’un autre magasin.
+3.4. Espace Administrateur
+Tableau de bord global : magasins, matériels, utilisateurs et réservations par statut.
+Consultation, création et modification des magasins selon les opérations de l’API.
+Consultation des utilisateurs ; création de comptes autorisés ; affectation d’un manager à un magasin.
+Supervision des réservations de tous les magasins, avec recherche, filtres et détails.
+4. Règles métier et contrôles
+Une réservation concerne un matériel appartenant à un magasin ; elle comprend une date de début et une durée strictement positive.
+Deux réservations actives du même équipement ne peuvent pas se chevaucher sur une même période. Les réservations annulées ne bloquent plus les créneaux.
+La création d’une réservation n’est considérée comme réussie qu’après confirmation par l’API.
+Les statuts métiers du parcours sont « Confirmée », « En cours », « Terminée » et « Annulée » ; la remise et le retour déclenchent les transitions autorisées par le backend.
+Un client consulte ses réservations, un manager agit sur son seul magasin, et l’administrateur supervise la plateforme.
+L’interface n’affiche pas d’action impossible et traite correctement les refus du serveur. Les contrôles côté client ne remplacent jamais les autorisations backend.
+5. Architecture React et intégration REST
+5.1. Composants, état et Hooks
+Composants fonctionnels réutilisables, JSX, props, événements et formulaires contrôlés.
+useState et useEffect pour les interactions, le cycle de vie des effets et le nettoyage approprié.
+Lifting state pour les données partagées entre composants proches.
+Context API et useContext pour l’authentification et les informations de session.
+useMemo lorsque des calculs dérivés ou filtres méritent une mémorisation ; éviter les optimisations artificielles.
+5.2. Données distantes et routing
+Axios avec instance centralisée, base URL configurable et traitement commun des erreurs / requêtes authentifiées.
+TanStack Query (React Query) : queries, mutations, cache, états de chargement et invalidation après modification.
+React Router : Routes, Link, Navigate, paramètres d’URL et routes imbriquées, avec séparation des layouts par rôle.
+Affichage des états chargement, erreur, liste vide et succès ; synchronisation de l’interface après chaque action.
+5.3. Sécurité côté client
+Validation des champs, dates et durées ; normalisation des entrées lorsque nécessaire.
+Affichage sûr des textes utilisateurs, sans injection de HTML arbitraire.
+Traitement des sessions expirées et des erreurs 401/403 ; aucune exposition de secrets ou de détails sensibles.
+Respect de CORS et des contraintes de communication avec le backend.
+6. Tests et qualité
+Les tests d’intégration frontend sont réalisés avec Jest et React Testing Library. Les appels API sont simulés pour obtenir des tests reproductibles sans dépendance au serveur ou à MongoDB.
+Rendu d’un catalogue chargé depuis l’API ; affichage d’un état de chargement et d’une erreur.
+Validation du formulaire de réservation et retour utilisateur en cas de conflit.
+Protection de routes et navigation selon le rôle.
+Traitement d’une opération de remise/retour ou d’un changement de statut.
+7. Docker : deux images applicatives distinctes
+La plateforme doit produire deux images Docker indépendantes, une pour chaque partie applicative :
+IMAGE
+CONTENU
+CONTRAINTE
+toolshare-frontend
+React compilé et servi en production
+SPA : rechargement d’une route fonctionnel
+toolshare-backend
+API REST Node.js / Express du Sprint 2
+Variables d’environnement, accès MongoDB
+
+
+Deux Dockerfiles sont attendus. Un fichier Docker Compose doit permettre de démarrer les deux applications et les services nécessaires, dont MongoDB (éventuellement via son image officielle). MongoDB ne constitue pas une troisième image applicative à créer ou publier. Les secrets doivent rester hors du dépôt et des images.
+8. CI/CD obligatoire — GitHub Actions et Docker Hub
+8.1. CI : vérifications automatiques
+Lors d’un push ou d’une pull request vers main, le workflow installe les dépendances, exécute ESLint, les tests automatisés et le build de production. Les vérifications pertinentes concernent le frontend et le backend. Un échec empêche la livraison.
+8.2. CD : construction et publication
+Après le succès de la CI, sur un push dans main (y compris après fusion d’une pull request), la pipeline :
+Construit l’image Docker frontend.
+Construit l’image Docker backend.
+S’authentifie auprès de Docker Hub via des secrets GitHub Actions.
+Publie les deux images dans deux dépôts distincts : username/toolshare-frontend et username/toolshare-backend.
+Applique à chacune un tag latest et un tag correspondant au commit publié.
+Une pull request non fusionnée ne déclenche pas la publication. L’exigence CD obligatoire s’arrête à la publication des deux images sur Docker Hub : aucun hébergement en ligne n’est requis.
+9. Options et challenge — hors validation obligatoire
+9.1. Redux Toolkit (option)
+Une partie pertinente de l’état global peut être prise en charge avec Redux Toolkit (store, slices, actions et selectors). Cette option ne remplace pas inutilement la gestion du cache distant assurée par TanStack Query ; Context API demeure suffisante pour les attentes obligatoires.
+9.2. Challenge : déploiement automatique sur Render
+Étendre la CD afin qu’après chaque push ou merge dans main, et uniquement après CI réussie et publication des deux images sur Docker Hub, les services frontend et backend déployés sur Render soient mis à jour automatiquement. Les secrets et éventuels deploy hooks sont stockés dans GitHub Actions. La plateforme est accessible par URL publique, son frontend communique avec l’API publique, les routes SPA fonctionnent après actualisation et les configurations MongoDB/CORS sont correctes. Le README documente le déploiement. Challenge facultatif, à réaliser uniquement si l’environnement Render approprié est disponible sans coût imposé.
+10. Modalités pédagogiques
+ÉLÉMENT
+MODALITÉ
+Durée
+70 heures — 10 jours ouvrés
+Période
+Lundi 23 novembre → vendredi 4 décembre 2026
+Assignation
+Lundi 23 novembre 2026
+Deadline
+Vendredi 4 décembre 2026 à 23h59
+Organisation
+Travail individuel
+Débriefing
+35 minutes par apprenant — quiz, mise en situation, présentation, démo, code review
+
+
+11. Modalités d’évaluation
+PARTIE
+DURÉE
+ATTENDU
+Quiz technique
+10 min
+Connaissances React, Hooks, routing, Axios, React Query, sécurité, tests, Docker et CI/CD.
+Mise en situation
+10 min
+Écrire, compléter, corriger ou adapter du code ; exécuter et vérifier son comportement.
+Présentation en français
+5 min
+Contexte professionnel, planification, architecture et justification des choix.
+Démonstration fonctionnelle
+5 min
+Parcours Client, Manager et Admin ; réservation, remise, retour et fonctionnement global.
+Code review
+5 min
+Architecture React, gestion d'état, API, tests et pipeline CI/CD ; explication du code.
+
+
+12. Livrables
+Dépôt GitHub du frontend et éléments nécessaires à la livraison du backend, avec historique de commits.
+Planning Jira, maquettes Figma et charte graphique.
+Application React responsive connectée à l’API ToolShare ; tests Jest/React Testing Library.
+Deux Dockerfiles, fichiers .dockerignore et configuration Docker Compose.
+Workflow GitHub Actions CI/CD valide ; liens vers les deux dépôts Docker Hub et leurs images publiées.
+README : prérequis, architecture, configuration, installation, tests, Docker, CI/CD et démonstration des principales fonctionnalités.
+Facultatifs : Redux Toolkit et URL publique du déploiement automatisé sur Render.
+13. Critères de performance
+Mise en situation — Une modification ciblée du code est réalisée et vérifiée par son comportement, même lorsque l'implémentation diffère d'une solution de référence.
+Maîtrise des concepts — Les réponses au quiz montrent la compréhension de React, des Hooks, du routage, des API REST, des tests, de Docker et de la CI/CD.
+Planification et conception — Jira comporte un découpage exploitable et des échéances ; Figma montre les parcours essentiels et une interface cohérente.
+Architecture React — Composants, pages, layouts, services et états sont organisés de façon compréhensible, sans répétitions évitables.
+Hooks et partage d’état — useState/useEffect/useContext sont employés à bon escient ; lifting state et useMemo sont justifiés par les besoins.
+API et cache — Axios transmet correctement les requêtes ; React Query gère chargement, erreurs, mutations et invalidations.
+Navigation et rôles — Routes imbriquées, liens, paramètres et redirections fonctionnent ; les pages non autorisées restent inaccessibles côté interface.
+Parcours Client — Catalogue, recherche et réservation fonctionnent ; les conflits sont signalés et les réservations restent cohérentes avec l’API.
+Parcours Manager / Admin — Le manager reste limité à son magasin ; l’administrateur dispose des fonctionnalités globales prévues.
+Validation / sécurité — Les formulaires rejettent les entrées invalides ; pas de HTML utilisateur exécuté ni de secret exposé ; erreurs 401/403 correctement gérées.
+Tests — Scénarios d’intégration couvrant succès, échec, rôle et état UI ; réponses API simulées ; tests exécutables de façon reproductible.
+Docker — Les deux images se construisent séparément et fonctionnent avec Compose ; routes frontend et connexion backend / MongoDB opérationnelles.
+CI — Lint, tests et build se déclenchent automatiquement et bloquent le workflow en cas d’échec.
+CD — Après push sur main, les images frontend et backend sont construites et publiées dans deux dépôts Docker Hub, avec latest et tag de commit.
+Documentation et autonomie — README complet ; les choix peuvent être expliqués et une évolution ciblée peut être effectuée au débriefing.
+14. Progression conseillée sur deux semaines
+JOUR
+FOCUS
+J1 — lun. 23/11
+Architecture, Axios, navigation
+J2 — mar. 24/11
+Authentification, Context API, permissions
+J3 — mer. 25/11
+Magasins, catalogue, filtres, React Query
+J4 — jeu. 26/11
+Formulaire et création de réservation
+J5 — ven. 27/11
+Espace Client et historique
+J6 — lun. 30/11
+Espace Manager : remises et retours
+J7 — mar. 01/12
+Administration, Hooks avancés, optimisation
+J8 — mer. 02/12
+Tests, sécurité et responsive
+J9 — jeu. 03/12
+Docker, Compose, CI/CD, Docker Hub
+J10 — ven. 04/12
+Vérifications, documentation, remise
+
+
+Note de cadrage : cette version suppose l’API ToolShare du Sprint 2 opérationnelle et documentée. Les champs et opérations doivent s’aligner sur ses endpoints réels ; aucun endpoint supplémentaire n’est imposé par ce document sans adaptation explicite du backend. Les fonctionnalités optionnelles ne participent pas à la validation des exigences obligatoires.
+
+Livrables
+4 à rendre
+Dépôt GitHub contenant le frontend React et ses fichiers de configuration.
+Planification Jira présentant les tâches, leur organisation et leur avancement.
+Maquette Figma comprenant les principales pages et une charte graphique.
+Dockerfile, .dockerignore et configuration Docker Compose.
