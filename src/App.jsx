@@ -1,45 +1,23 @@
-// Étape 1 : un premier écran très simple pour vérifier que React fonctionne.
-// Plus tard, ce composant accueillera le routeur et les layouts par rôle.
-const etapes = [
-  'Squelette Vite + React et dépendances installées',
-  'Navigation (React Router) et pages publiques',
-  'Connexion, session (Context API) et routes protégées',
-  'Magasins et catalogue reliés à l’API (React Query)',
-  'Formulaire de réservation et gestion des conflits',
-  'Espace Client : mes réservations',
-  'Espace Manager : remises et retours',
-  'Espace Administrateur : supervision',
-  'Tests, sécurité et responsive',
-  'Docker et pipeline CI/CD',
-];
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import PublicLayout from './layouts/PublicLayout.jsx';
+import HomePage from './pages/HomePage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import AccessDeniedPage from './pages/AccessDeniedPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
+// Le routeur choisit quel composant afficher selon l'adresse dans le navigateur.
+// Les routes imbriquées dans <Route element={<PublicLayout />}> partagent le même menu.
 export default function App() {
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <span className="brand">
-          Tool<span>Share</span>
-        </span>
-        <span className="badge">Étape 1 terminée</span>
-      </header>
-
-      <section className="card">
-        <h1>Bienvenue sur ToolShare 👋</h1>
-        <p className="intro">
-          L’application React est initialisée. On va maintenant avancer étape par
-          étape, du plus simple au plus complet.
-        </p>
-
-        <h2>Notre feuille de route</h2>
-        <ol className="roadmap">
-          {etapes.map((etape, index) => (
-            <li key={etape}>
-              <span className="step-number">{index + 1}</span>
-              {etape}
-            </li>
-          ))}
-        </ol>
-      </section>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="acces-refuse" element={<AccessDeniedPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
