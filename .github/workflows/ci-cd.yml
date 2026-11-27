@@ -21,9 +21,24 @@ jobs:
       - run: npm test -- --runInBand
       - run: npm run build
 
+  backend:
+    name: Vérifications backend (tests API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ToolShare-main/package-lock.json
+      - run: npm ci
+        working-directory: ToolShare-main
+      - run: npm test
+        working-directory: ToolShare-main
+
   publish:
     name: Publication des images sur Docker Hub
-    needs: quality
+    needs: [quality, backend]
     # On ne publie que sur la branche principale, jamais sur une pull request.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -40,10 +55,14 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-frontend:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-frontend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-frontend:${{ github.sha }}
       - name: Image backend
         uses: docker/build-push-action@v6
         with:
           context: ./ToolShare-main
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-backend:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-backend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-backend:${{ github.sha }}

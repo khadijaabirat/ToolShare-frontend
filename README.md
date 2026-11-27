@@ -44,6 +44,8 @@ Le frontend tourne sur **http://localhost:5173**. Vite relaye les appels `/api` 
 | `npm test` | Lancement des tests Jest (mode observateur : `npm run test:watch`) |
 | `npm run build` | Compilation de production dans `dist/` |
 | `npm run preview` | Prévisualisation locale du build |
+| `npm test -- --runInBand` | Tests frontend (27 tests, 8 fichiers) |
+| `npm test --prefix ToolShare-main` | Tests backend (143 tests) |
 
 ## Les trois espaces
 
@@ -82,12 +84,36 @@ Le site est alors disponible sur **http://localhost:8080**. Nginx sert React et 
 
 ## CI/CD
 
-Le workflow `.github/workflows/ci-cd.yml` exécute, à chaque push ou pull request sur `main` : lint, tests et build. À chaque push sur `main`, il publie deux images sur Docker Hub.
+Le workflow `.github/workflows/ci-cd.yml` contient trois jobs :
 
-Ajoutez ces *secrets* dans les paramètres du dépôt GitHub :
+| Job | Vérifications |
+| --- | --- |
+| `quality` | `npm ci`, lint, 27 tests frontend, build |
+| `backend` | `npm ci`, 143 tests API dans `ToolShare-main/` |
+| `publish` | Publication sur Docker Hub (uniquement sur `main`, après les deux jobs ci-dessus) |
+
+Chaque image est publiée avec **deux tags** : `latest` et le hash du commit (`github.sha`), ce qui permet de revenir à une version précise.
+
+Ajoutez ces *secrets* dans les paramètres du dépôt GitHub (**Settings → Secrets and variables → Actions → New repository secret**) :
 
 - `DOCKERHUB_USERNAME` : votre identifiant Docker Hub
 - `DOCKERHUB_TOKEN` : un jeton d'accès Docker Hub
+
+Après la première publication, remplacez ce paragraphe par les liens vers vos deux dépôts :
+`https://hub.docker.com/r/<DOCKERHUB_USERNAME>/toolshare-frontend` et
+`https://hub.docker.com/r/<DOCKERHUB_USERNAME>/toolshare-backend`.
+
+## Données de démonstration
+
+Les comptes suivants ont été créés dans la base locale (mot de passe = rôle + `1234!`) :
+
+| Rôle | E-mail | Mot de passe |
+| --- | --- | --- |
+| Admin | `admin@toolshare.local` | `Admin1234!` |
+| Manager | `manager@toolshare.local` | `Manager1234!` |
+| Client | `client@toolshare.local` | `Client1234!` |
+
+Magasin « Atelier Nord », deux matériels, et une réservation complète (créée → remise → retournée) sont également présents. Ces données vivent dans le volume MongoDB `mongo_data` et ne sont pas versionnées.
 
 ## Quelques précisions sur l'API
 

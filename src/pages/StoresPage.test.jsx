@@ -21,7 +21,7 @@ function renderPage() {
   });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <StoresPage />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -30,6 +30,15 @@ function renderPage() {
 
 beforeEach(() => {
   getActiveMagasins.mockReset();
+});
+
+test('affiche un état de chargement pendant l’appel API', () => {
+  // Une promesse qui ne se résout jamais : la query reste en cours.
+  getActiveMagasins.mockReturnValue(new Promise(() => {}));
+
+  renderPage();
+
+  expect(screen.getByRole('status')).toHaveTextContent('Chargement des magasins');
 });
 
 test('affiche les magasins renvoyés par l’API', async () => {
