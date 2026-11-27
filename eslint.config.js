@@ -11,6 +11,18 @@ export default [
   { ignores: ['dist', 'node_modules', 'coverage', 'ToolShare-main/**'] },
   js.configs.recommended,
   {
+    files: ['src/__mocks__/styleMock.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['**/*.test.{js,jsx}', 'src/setupTests.js'],
+    languageOptions: {
+      globals: globals.jest,
+    },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 'latest',
