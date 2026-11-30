@@ -492,6 +492,18 @@ h2 {
   font-size: 0.85rem;
 }
 
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.checkbox-label input {
+  width: auto;
+  min-height: auto;
+}
+
 @media (max-width: 480px) {
   .return-form {
     justify-content: flex-start;

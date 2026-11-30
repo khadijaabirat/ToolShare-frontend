@@ -10,6 +10,11 @@ import { ETATS_RETOUR } from '../utils/labels.js';
 export default function ManagerReservationActions({ reservation }) {
   const queryClient = useQueryClient();
   const [etatRetour, setEtatRetour] = useState('BON_ETAT');
+  // Un retard est détecté automatiquement quand la date de fin prévue est dépassée.
+  const retardDetecte = reservation.dateFin
+    ? new Date(reservation.dateFin).getTime() < Date.now()
+    : false;
+  const [retardConstate, setRetardConstate] = useState(retardDetecte);
   const reservationId = getId(reservation);
   const magasinId = getId(reservation.magasinId);
 
@@ -24,7 +29,7 @@ export default function ManagerReservationActions({ reservation }) {
     onSuccess: refreshAfterAction,
   });
   const retour = useMutation({
-    mutationFn: () => returnReservation(reservationId, etatRetour),
+    mutationFn: () => returnReservation(reservationId, etatRetour, retardConstate),
     onSuccess: refreshAfterAction,
   });
 
@@ -59,6 +64,15 @@ export default function ManagerReservationActions({ reservation }) {
               </option>
             ))}
           </select>
+          <label className="checkbox-label" htmlFor={`retard-${reservation.id}`}>
+            <input
+              id={`retard-${reservation.id}`}
+              type="checkbox"
+              checked={retardConstate}
+              onChange={(event) => setRetardConstate(event.target.checked)}
+            />
+            Retard constaté{retardDetecte ? ' (détecté automatiquement)' : ''}
+          </label>
           <button
             type="button"
             className="button button-primary button-small"
