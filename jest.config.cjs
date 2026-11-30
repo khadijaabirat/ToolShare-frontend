@@ -9,5 +9,6 @@ module.exports = {
   transform: {
     '^.+\\.[jt]sx?$': 'babel-jest',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/ToolShare-main/'],
+  testPathIgnorePatterns: ['/node_modules/', '/ToolShare-main/', '/.kilo/'],
+  modulePathIgnorePatterns: ['<rootDir>/.kilo/'],
 };

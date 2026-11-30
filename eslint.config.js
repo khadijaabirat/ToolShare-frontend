@@ -8,7 +8,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 // Elle vérifie le JavaScript, les règles des Hooks React, et le JSX.
 // Le backend (ToolShare-main) a son propre code CommonJS : on l'exclut ici.
 export default [
-  { ignores: ['dist', 'node_modules', 'coverage', 'ToolShare-main/**'] },
+  { ignores: ['dist', 'node_modules', 'coverage', 'ToolShare-main/**', '.kilo/**'] },
   js.configs.recommended,
   {
     files: ['src/__mocks__/styleMock.js'],
