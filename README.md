@@ -44,7 +44,7 @@ Le frontend tourne sur **http://localhost:5173**. Vite relaye les appels `/api` 
 | `npm test` | Lancement des tests Jest (mode observateur : `npm run test:watch`) |
 | `npm run build` | Compilation de production dans `dist/` |
 | `npm run preview` | Prévisualisation locale du build |
-| `npm test -- --runInBand` | Tests frontend (27 tests, 8 fichiers) |
+| `npm test -- --runInBand` | Tests frontend (35 tests, 11 fichiers) |
 | `npm test --prefix ToolShare-main` | Tests backend (143 tests) |
 
 ## Les trois espaces
@@ -121,4 +121,5 @@ Magasin « Atelier Nord », deux matériels, et une réservation complète (cré
 - Les erreurs suivent la forme `{success: false, message: "…"}`.
 - Statuts des réservations : `CONFIRMEE`, `EN_COURS`, `TERMINEE`, `ANNULEE`.
 - La création de réservation envoie `{magasinId, materielId, dateDebut, dureeHeures}` ; le serveur calcule `dateFin`.
+- Le retour envoie `{etatRetour, retardConstate}` ; un retard est détecté automatiquement si la date de fin prévue est dépassée, et le manager peut le corriger.
 - Deux endpoints ont été ajoutés au backend pour le frontend : `GET /api/magasin/:id/materials` (catalogue public) et `POST /api/reservations/:id/handover` (remise manager).
