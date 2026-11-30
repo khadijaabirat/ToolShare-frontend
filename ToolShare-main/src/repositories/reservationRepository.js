@@ -49,12 +49,12 @@ return await Reservation.findById(id);
      );
    }
 
-   async enregistrerRetour(id, { dateReelleRetour, date, etatRetour, statut, status }) {
+   async enregistrerRetour(id, { dateReelleRetour, date, etatRetour, retardConstate, statut, status }) {
     const dateToSave = dateReelleRetour || date || new Date();
     const statutToSave = statut || status || 'DISPONIBLE';
     const reservation = await Reservation.findByIdAndUpdate(
         id,
-        { dateReelleDeReteur: dateToSave, etatRetour, statut: 'TERMINEE' },
+        { dateReelleDeReteur: dateToSave, etatRetour, retardConstate, statut: 'TERMINEE' },
         { new: true, runValidators: true }
     );
     if (reservation && reservation.materielId) {

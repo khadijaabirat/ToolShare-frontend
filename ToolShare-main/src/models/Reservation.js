@@ -41,6 +41,10 @@ const ReservationSchema=new mongoose.Schema({
         type:String,
         enum:['BON_ETAT', 'ENDOMMAGE']
     },
+    retardConstate:{
+        type:Boolean,
+        default:false
+    },
     statut:{
         type:String,
         enum:['CONFIRMEE', 'EN_COURS', 'TERMINEE', 'ANNULEE'],

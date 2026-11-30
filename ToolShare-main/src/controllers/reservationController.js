@@ -80,7 +80,8 @@ try{
     const id = req.params.id;
     const user = req.user;
     const etatRetour= req.body.etatRetour;
-   const reservation= await reservationService.enregistrerRetour(id,user,etatRetour);
+    const retardConstate = req.body.retardConstate === true;
+   const reservation= await reservationService.enregistrerRetour(id,user,etatRetour,retardConstate);
    
    res.status(200).json({
     success:true,

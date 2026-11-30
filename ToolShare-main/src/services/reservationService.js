@@ -103,7 +103,12 @@ async enregistrerRemise(reservationId,user){
     return await reservationRepository.enregistrerRemise(reservationId, new Date());
 }
 
-async enregistrerRetour(reservationId,user,etatRetour){
+async enregistrerRetour(reservationId,user,etatRetour,retardConstate = false){
+     if(typeof retardConstate !== 'boolean'){
+         const err = new Error('retardConstate doit etre un booleen');
+         err.statusCode=400;
+         throw err;
+     }
      if(!etatRetour){
         const err = new Error('etat obligatoire');
         err.statusCode=400;
@@ -136,6 +141,7 @@ async enregistrerRetour(reservationId,user,etatRetour){
         return await reservationRepository.enregistrerRetour(reservationId, {
             dateReelleRetour: date,
             etatRetour,
+            retardConstate,
             statut: status
         });
 }
