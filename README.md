@@ -46,7 +46,7 @@ Le frontend tourne sur **http://localhost:5173**. Vite relaye les appels `/api` 
 | `npm run build` | Compilation de production dans `dist/` |
 | `npm run preview` | Prévisualisation locale du build |
 | `npm test -- --runInBand` | Tests frontend (39 tests, 13 fichiers) |
-| `npm test --prefix ToolShare-main` | Tests backend (154 tests, 2 ignorés) |
+| `npm test --prefix ToolShare-main` | Tests backend (155 tests, 2 ignorés) |
 
 ## Les trois espaces
 
@@ -93,7 +93,7 @@ Le workflow `.github/workflows/ci-cd.yml` contient quatre jobs :
 | Job | Vérifications |
 | --- | --- |
 | `quality` | `npm ci`, lint, 39 tests frontend, build |
-| `backend` | `npm ci`, 154 tests API dans `ToolShare-main/` |
+| `backend` | `npm ci`, 155 tests API dans `ToolShare-main/` |
 | `publish` | Publication sur Docker Hub (uniquement sur `main`, après les deux jobs ci-dessus) |
 | `deploy` | Déclenchement des deploy hooks Render (uniquement sur `main`, après publication) |
 

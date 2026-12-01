@@ -30,7 +30,9 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '10kb' }));
 
-app.get('/health', (req, res) => {
+// La route est disponible à la racine et sous /api pour correspondre
+// au serveur déclaré dans OpenAPI (Swagger UI appelle /api/health).
+app.get(['/health', '/api/health'], (req, res) => {
   res.json({
     status: 'ok',
     database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',

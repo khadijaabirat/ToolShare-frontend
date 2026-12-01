@@ -41,4 +41,14 @@ describe('Swagger / OpenAPI', () => {
     const html = await response.text();
     assert.match(html, /swagger-ui/i);
   });
+
+  test('GET /api/health répond comme la route racine /health', async () => {
+    const apiResponse = await fetch(`${baseUrl}/api/health`);
+    assert.equal(apiResponse.status, 200);
+    assert.equal((await apiResponse.json()).status, 'ok');
+
+    const rootResponse = await fetch(`${baseUrl}/health`);
+    assert.equal(rootResponse.status, 200);
+    assert.equal((await rootResponse.json()).status, 'ok');
+  });
 });
