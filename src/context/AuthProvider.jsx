@@ -5,10 +5,9 @@ import { normalizeUser } from '../utils/apiHelpers.js';
 
 const TOKEN_KEY = 'toolshare_token';
 
-// Le provider englobe l'application : il garde la session et la rend disponible.
-export default function AuthProvider({ children }) {
+ export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [status, setStatus] = useState('loading'); // loading | authenticated | unauthenticated
+  const [status, setStatus] = useState('loading');  
 
   const clearSession = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
@@ -17,8 +16,7 @@ export default function AuthProvider({ children }) {
     setStatus('unauthenticated');
   }, []);
 
-  // Au rechargement de la page, on vérifie si le token est encore valide.
-  useEffect(() => {
+   useEffect(() => {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token) {
       setStatus('unauthenticated');
@@ -34,9 +32,7 @@ export default function AuthProvider({ children }) {
       })
       .catch(clearSession);
   }, [clearSession]);
-
-  // Une session expirée (401) déconnecte automatiquement l'utilisateur.
-  // On exclut la requête de login : un mauvais mot de passe est un 401 "normal".
+ 
   useEffect(() => {
     const interceptor = api.interceptors.response.use(
       (response) => response,

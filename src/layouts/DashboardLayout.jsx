@@ -2,8 +2,7 @@ import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext.js';
 import { ROLES, homeForRole } from '../utils/roles.js';
 
-// Coquille commune aux trois espaces. Le menu sera enrichi à chaque étape.
-export default function DashboardLayout() {
+ export default function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
