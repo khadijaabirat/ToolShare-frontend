@@ -22,6 +22,23 @@ export async function getReservations(filters = {}) {
   return data.data;
 }
 
+export async function getReservationById(id) {
+  const { data } = await api.get(`/reservations/${id}`);
+  return data.data;
+}
+
+// Données du planning / Gantt (Admin / Gestionnaire).
+export async function getPlanning(filters = {}) {
+  const { data } = await api.get('/reservations/planning', { params: filters });
+  return data.data;
+}
+
+// Emprunts dont la date de fin prévue est dépassée.
+export async function getOverdueBorrowings() {
+  const { data } = await api.get('/borrowings/overdue');
+  return data.data;
+}
+
 export async function handoverReservation(id) {
   const { data } = await api.post(`/reservations/${id}/handover`);
   return data.data;

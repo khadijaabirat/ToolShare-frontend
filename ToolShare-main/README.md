@@ -1,5 +1,20 @@
 # ToolShare
 
+## Documentation de l'API
+
+Une documentation OpenAPI 3.0 est servie par Swagger UI :
+
+- `GET /api/docs` : interface interactive ;
+- `GET /api/docs.json` : contrat JSON.
+
+Endpoints de suivi ajoutés :
+
+- `GET /api/reservations/:id` : détail avec contrôle d'accès (client propriétaire, gestionnaire de son magasin, admin) ;
+- `GET /api/reservations/planning` : données du planning/Gantt (`from`, `to`, `magasinId`) ;
+- `GET /api/borrowings/overdue` : emprunts dont la date de fin est dépassée.
+
+CORS est désactivé par défaut. Définissez `CORS_ORIGIN` (origines séparées par des virgules) uniquement lorsque le frontend est hébergé sur un autre domaine, par exemple sur Render.
+
 ## Material reference uniqueness rollout
 
 ### Implemented API behavior

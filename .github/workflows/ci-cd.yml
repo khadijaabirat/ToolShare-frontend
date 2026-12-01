@@ -66,3 +66,28 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-backend:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/toolshare-backend:${{ github.sha }}
+
+  deploy:
+    name: Déploiement Render (bonus)
+    needs: [publish]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher les deploy hooks Render
+        env:
+          BACKEND_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+          FRONTEND_HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$BACKEND_HOOK" ]; then
+            curl --fail --silent --show-error -X POST "$BACKEND_HOOK"
+            echo "Déploiement backend Render déclenché."
+          else
+            echo "Secret RENDER_BACKEND_DEPLOY_HOOK absent : étape ignorée."
+          fi
+
+          if [ -n "$FRONTEND_HOOK" ]; then
+            curl --fail --silent --show-error -X POST "$FRONTEND_HOOK"
+            echo "Déploiement frontend Render déclenché."
+          else
+            echo "Secret RENDER_FRONTEND_DEPLOY_HOOK absent : étape ignorée."
+          fi

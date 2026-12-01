@@ -23,6 +23,7 @@ import { ROLES, homeForRole } from '../utils/roles.js';
   if (user.role === ROLES.MANAGER) {
     navItems.push({ to: '/manager/materiels', label: 'Matériel' });
     navItems.push({ to: '/manager/reservations', label: 'Réservations' });
+    navItems.push({ to: '/manager/planning', label: 'Planning' });
   }
 
   if (user.role === ROLES.ADMIN) {
@@ -30,6 +31,7 @@ import { ROLES, homeForRole } from '../utils/roles.js';
     navItems.push({ to: '/admin/utilisateurs', label: 'Utilisateurs' });
     navItems.push({ to: '/admin/materiels', label: 'Matériel' });
     navItems.push({ to: '/admin/reservations', label: 'Réservations' });
+    navItems.push({ to: '/admin/planning', label: 'Planning' });
   }
 
   return (

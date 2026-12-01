@@ -3,9 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import Feedback from '../components/Feedback.jsx';
 import ManagerReservationActions from '../components/ManagerReservationActions.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
-import { getReservations } from '../services/reservationService.js';
+import { getReservationById } from '../services/reservationService.js';
 import { queryKeys } from '../services/queryKeys.js';
-import { getId, getErrorMessage } from '../utils/apiHelpers.js';
+import { getErrorMessage } from '../utils/apiHelpers.js';
 import { formatDateTime, ETATS_RETOUR } from '../utils/labels.js';
 
 function displayName(value) {
@@ -16,12 +16,10 @@ function displayName(value) {
 // Page de détail partagée par le Manager et l'Administrateur.
 export default function BackOfficeReservationDetailPage({ backTo, title }) {
   const { reservationId } = useParams();
-  const { data: reservations = [], isPending, isError, error } = useQuery({
-    queryKey: queryKeys.reservations({}),
-    queryFn: () => getReservations(),
+  const { data: reservation, isPending, isError, error } = useQuery({
+    queryKey: queryKeys.reservation(reservationId),
+    queryFn: () => getReservationById(reservationId),
   });
-
-  const reservation = reservations.find((item) => getId(item) === reservationId);
 
   if (isPending) return <Feedback variant="loading" title="Chargement du détail…" />;
   if (isError) {

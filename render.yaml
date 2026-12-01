@@ -1,0 +1,45 @@
+# Déploiement Render (bonus).
+# 1. Poussez ce fichier sur main, puis dans Render : New > Blueprint.
+# 2. Renseignez MONGO_URI (MongoDB Atlas) dans les variables du service backend.
+# 3. Remplacez les deux URLs par celles affichées par Render si les noms sont déjà pris.
+# 4. Ajoutez RENDER_BACKEND_DEPLOY_HOOK et RENDER_FRONTEND_DEPLOY_HOOK
+#    dans les secrets GitHub Actions.
+#
+# Le frontend est un site statique : il appelle directement l'API publique
+# grâce à VITE_API_URL. Le backend autorise cette origine via CORS_ORIGIN.
+services:
+  - type: web
+    name: toolshare-backend
+    runtime: docker
+    plan: free
+    rootDir: ToolShare-main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: CORS_ORIGIN
+        value: https://toolshare-frontend.onrender.com
+
+  - type: web
+    name: toolshare-frontend
+    runtime: static
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeploy: false
+    envVars:
+      - key: VITE_API_URL
+        value: https://toolshare-backend.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -4,11 +4,15 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
-    # Le backend n'a pas de CORS : Nginx relaie les appels /api vers le service backend.
+    # Le backend n'a pas de CORS : Nginx relaie les appels /api.
+    # BACKEND_URL vaut http://backend:3000 avec Docker Compose et
+    # l'URL publique du service Render en production.
     location /api/ {
-        proxy_pass http://backend:3000/api/;
+        proxy_pass ${BACKEND_URL}/api/;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 
     # React Router gère les URL : toute URL inconnue renvoie index.html.

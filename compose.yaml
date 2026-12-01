@@ -21,6 +21,7 @@ services:
       MONGO_URI: mongodb://mongo:27017/toolshare
       JWT_SECRET: ${JWT_SECRET:?Renseignez JWT_SECRET dans le fichier .env}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
     depends_on:
       mongo:
         condition: service_healthy

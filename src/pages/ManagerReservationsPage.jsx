@@ -1,11 +1,18 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import Feedback from '../components/Feedback.jsx';
 import ManagerReservationActions from '../components/ManagerReservationActions.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { getReservations } from '../services/reservationService.js';
 import { queryKeys } from '../services/queryKeys.js';
+import {
+  resetManagerFilters,
+  selectManagerFilters,
+  setManagerSearch,
+  setManagerStatut,
+} from '../store/reservationFiltersSlice.js';
 import { getId, getErrorMessage } from '../utils/apiHelpers.js';
 import { formatDateTime, STATUTS_RESERVATION } from '../utils/labels.js';
 
@@ -15,8 +22,8 @@ function displayName(value) {
 }
 
 export default function ManagerReservationsPage() {
-  const [statut, setStatut] = useState('');
-  const [search, setSearch] = useState('');
+  const dispatch = useDispatch();
+  const { statut, search } = useSelector(selectManagerFilters);
 
   const reservationsQuery = useQuery({
     queryKey: queryKeys.reservations({ statut }),
@@ -46,7 +53,7 @@ export default function ManagerReservationsPage() {
             id="manager-status-filter"
             className="search-input"
             value={statut}
-            onChange={(event) => setStatut(event.target.value)}
+            onChange={(event) => dispatch(setManagerStatut(event.target.value))}
           >
             <option value="">Tous les statuts</option>
             {Object.entries(STATUTS_RESERVATION).map(([value, label]) => (
@@ -63,9 +70,18 @@ export default function ManagerReservationsPage() {
             type="search"
             className="search-input"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => dispatch(setManagerSearch(event.target.value))}
             placeholder="Client ou matériel…"
           />
+        </div>
+        <div className="filter-actions">
+          <button
+            type="button"
+            className="button button-ghost button-small"
+            onClick={() => dispatch(resetManagerFilters())}
+          >
+            Réinitialiser les filtres
+          </button>
         </div>
       </div>
 

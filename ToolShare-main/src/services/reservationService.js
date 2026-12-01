@@ -1,6 +1,49 @@
 const reservationRepository = require("../repositories/reservationRepository");
 
 class reservationService{
+idOf(value){
+    if(!value) return null;
+    if(typeof value === 'string') return value;
+    return String(value._id ?? value.id ?? value);
+}
+
+assertCanAccess(reservation,user){
+    if(!user) {
+        const err = new Error('Authentification requise.');
+        err.statusCode = 401;
+        throw err;
+    }
+    if(user.role === 'Admin') return;
+
+    const reservationMagasin = this.idOf(reservation.magasinId);
+    if(user.role === 'Gestionnaire'){
+        if(!user.magasinId || reservationMagasin !== String(user.magasinId)){
+            const err = new Error('impossible de consulter cette reservation');
+            err.statusCode = 403;
+            throw err;
+        }
+        return;
+    }
+
+    const reservationUser = this.idOf(reservation.userId);
+    if(reservationUser !== String(user.id)){
+        const err = new Error('impossible de consulter cette reservation');
+        err.statusCode = 403;
+        throw err;
+    }
+}
+
+withOverdue(reservation){
+    const data = typeof reservation.toObject === 'function'
+        ? reservation.toObject()
+        : { ...reservation };
+    const fin = new Date(data.dateFin).getTime();
+    data.enRetard = ['CONFIRMEE', 'EN_COURS'].includes(data.statut)
+        && Number.isFinite(fin)
+        && fin < Date.now();
+    return data;
+}
+
 async calculeDatesReservation(dateDebut,dureeHeures){
     if(!dureeHeures || dureeHeures<=0 || isNaN(dureeHeures)){
         const err = new Error('la duré obligatoire et doit etre superieur a 0 ');
@@ -44,6 +87,78 @@ async createReservation({userId,magasinId,materielId,dateDebut,dureeHeures}){
 
 async getMyReservation(userId){
 return await reservationRepository.getMyReservations(userId);
+}
+
+async getReservationById(id,user){
+    const reservation = await reservationRepository.getReservationDetails(id);
+    if(!reservation){
+        const err = new Error('la reservation introuvable');
+        err.statusCode=404;
+        throw err;
+    }
+    this.assertCanAccess(reservation,user);
+    return this.withOverdue(reservation);
+}
+
+async getOverdueReservations(user){
+    if(!user) {
+        const err = new Error('Authentification requise.');
+        err.statusCode = 401;
+        throw err;
+    }
+    const filter = {};
+    if(user.role === 'Gestionnaire'){
+        if(!user.magasinId){
+            const err = new Error('votre compte gestionnaire n a pas de magasin');
+            err.statusCode = 403;
+            throw err;
+        }
+        filter.magasinId = user.magasinId;
+    }
+    const reservations = await reservationRepository.getOverdueReservations(filter);
+    return reservations.map((reservation) => this.withOverdue(reservation));
+}
+
+async getPlanning(user,filters = {}){
+    if(!user) {
+        const err = new Error('Authentification requise.');
+        err.statusCode = 401;
+        throw err;
+    }
+    const query = {};
+    if(filters.statut) query.statut = filters.statut;
+    if(filters.magasinId) query.magasinId = filters.magasinId;
+
+    if(filters.from){
+        const from = new Date(filters.from);
+        if(Number.isNaN(from.getTime())){
+            const err = new Error('la date de debut du planning est invalide');
+            err.statusCode = 400;
+            throw err;
+        }
+        query.dateFin = { ...(query.dateFin || {}), $gt: from };
+    }
+    if(filters.to){
+        const to = new Date(filters.to);
+        if(Number.isNaN(to.getTime())){
+            const err = new Error('la date de fin du planning est invalide');
+            err.statusCode = 400;
+            throw err;
+        }
+        query.dateDebut = { ...(query.dateDebut || {}), $lt: to };
+    }
+
+    if(user.role === 'Gestionnaire'){
+        if(!user.magasinId){
+            const err = new Error('votre compte gestionnaire n a pas de magasin');
+            err.statusCode = 403;
+            throw err;
+        }
+        query.magasinId = user.magasinId;
+    }
+
+    const reservations = await reservationRepository.getPlanning(query);
+    return reservations.map((reservation) => this.withOverdue(reservation));
 }
 
 

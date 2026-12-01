@@ -110,6 +110,43 @@ next(error);
 }
 }
 
+async function getReservationById(req, res, next){
+    try{
+        const reservation = await reservationService.getReservationById(req.params.id, req.user);
+        return res.status(200).json({
+            success:true,
+            data:reservation
+        });
+    }catch(error){
+        next(error);
+    }
+}
+
+async function getPlanning(req, res, next){
+    try{
+        const reservations = await reservationService.getPlanning(req.user, req.query);
+        return res.status(200).json({
+            success:true,
+            data:reservations
+        });
+    }catch(error){
+        next(error);
+    }
+}
+
+async function getOverdueBorrowings(req, res, next){
+    try{
+        const reservations = await reservationService.getOverdueReservations(req.user);
+        return res.status(200).json({
+            success:true,
+            data:reservations
+        });
+    }catch(error){
+        next(error);
+    }
+}
+
 module.exports={
-    Create, getMyReservations,annulerReservation,getReservations,enregistrerRetour,enregistrerRemise
+    Create, getMyReservations,annulerReservation,getReservations,enregistrerRetour,enregistrerRemise,
+    getReservationById,getPlanning,getOverdueBorrowings
 }

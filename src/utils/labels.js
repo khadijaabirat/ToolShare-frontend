@@ -23,3 +23,8 @@ export function formatDateTime(value) {
     timeStyle: 'short',
   }).format(new Date(value));
 }
+
+export function formatDate(value) {
+  if (!value) return '—';
+  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short' }).format(new Date(value));
+}

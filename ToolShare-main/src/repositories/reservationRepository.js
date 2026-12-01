@@ -33,11 +33,41 @@ class reservationRepository{
    async getReservation(id){
 return await Reservation.findById(id);
    }
+   async getReservationDetails(id){
+    return await Reservation.findById(id)
+      .populate('materielId','nom reference statut')
+      .populate('magasinId','nom adresse site')
+      .populate('userId','nom prenom email')
+      .lean();
+   }
    async getReservationWithFilter(filter){
     const Reservations=await Reservation.find(filter)
     .populate('materielId','nom reference')
     .populate('userId','nom prenom email');
     return Reservations;
+   }
+
+   async getOverdueReservations(filter = {}){
+    const now = new Date();
+    return await Reservation.find({
+      ...filter,
+      statut: { $in: ['CONFIRMEE', 'EN_COURS'] },
+      dateFin: { $lt: now }
+    })
+      .populate('materielId','nom reference')
+      .populate('magasinId','nom site')
+      .populate('userId','nom prenom email')
+      .sort({ dateFin: 1 })
+      .lean();
+   }
+
+   async getPlanning(filter = {}){
+    return await Reservation.find(filter)
+      .populate('materielId','nom reference')
+      .populate('magasinId','nom site')
+      .populate('userId','nom prenom email')
+      .sort({ dateDebut: 1 })
+      .lean();
    }
 
 

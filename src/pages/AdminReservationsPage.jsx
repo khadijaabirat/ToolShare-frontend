@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import Feedback from '../components/Feedback.jsx';
 import ManagerReservationActions from '../components/ManagerReservationActions.jsx';
@@ -7,6 +8,12 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import { getAllMagasins } from '../services/magasinService.js';
 import { getReservations } from '../services/reservationService.js';
 import { queryKeys } from '../services/queryKeys.js';
+import {
+  resetAdminFilters,
+  selectAdminFilters,
+  setAdminMagasinId,
+  setAdminStatut,
+} from '../store/reservationFiltersSlice.js';
 import { getId, getErrorMessage } from '../utils/apiHelpers.js';
 import { formatDateTime, STATUTS_RESERVATION } from '../utils/labels.js';
 
@@ -16,8 +23,8 @@ function displayName(value) {
 }
 
 export default function AdminReservationsPage() {
-  const [statut, setStatut] = useState('');
-  const [magasinId, setMagasinId] = useState('');
+  const dispatch = useDispatch();
+  const { statut, magasinId } = useSelector(selectAdminFilters);
 
   const filters = {
     ...(statut ? { statut } : {}),
@@ -50,7 +57,7 @@ export default function AdminReservationsPage() {
             id="admin-status-filter"
             className="search-input"
             value={statut}
-            onChange={(event) => setStatut(event.target.value)}
+            onChange={(event) => dispatch(setAdminStatut(event.target.value))}
           >
             <option value="">Tous les statuts</option>
             {Object.entries(STATUTS_RESERVATION).map(([value, label]) => (
@@ -66,7 +73,7 @@ export default function AdminReservationsPage() {
             id="admin-store-filter"
             className="search-input"
             value={magasinId}
-            onChange={(event) => setMagasinId(event.target.value)}
+            onChange={(event) => dispatch(setAdminMagasinId(event.target.value))}
           >
             <option value="">Tous les magasins</option>
             {(magasinsQuery.data ?? []).map((magasin) => (
@@ -75,6 +82,15 @@ export default function AdminReservationsPage() {
               </option>
             ))}
           </select>
+        </div>
+        <div className="filter-actions">
+          <button
+            type="button"
+            className="button button-ghost button-small"
+            onClick={() => dispatch(resetAdminFilters())}
+          >
+            Réinitialiser les filtres
+          </button>
         </div>
       </div>
 

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import CancelReservationButton from '../components/CancelReservationButton.jsx';
 import Feedback from '../components/Feedback.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
-import { getMyReservations } from '../services/reservationService.js';
+import { getReservationById } from '../services/reservationService.js';
 import { queryKeys } from '../services/queryKeys.js';
 import { getId, getErrorMessage } from '../utils/apiHelpers.js';
 import { formatDateTime, ETATS_RETOUR } from '../utils/labels.js';
@@ -15,12 +15,10 @@ function displayName(value) {
 
 export default function ReservationDetailPage() {
   const { reservationId } = useParams();
-  const { data: reservations = [], isPending, isError, error } = useQuery({
-    queryKey: queryKeys.mesReservations,
-    queryFn: getMyReservations,
+  const { data: reservation, isPending, isError, error } = useQuery({
+    queryKey: queryKeys.reservation(reservationId),
+    queryFn: () => getReservationById(reservationId),
   });
-
-  const reservation = reservations.find((item) => getId(item) === reservationId);
 
   if (isPending) return <Feedback variant="loading" title="Chargement du détail…" />;
   if (isError) {

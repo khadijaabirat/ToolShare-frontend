@@ -16,6 +16,7 @@ import ReservationDetailPage from './pages/ReservationDetailPage.jsx';
 import ManagerDashboardPage from './pages/ManagerDashboardPage.jsx';
 import ManagerMaterialsPage from './pages/ManagerMaterialsPage.jsx';
 import ManagerReservationsPage from './pages/ManagerReservationsPage.jsx';
+import PlanningPage from './pages/PlanningPage.jsx';
 import BackOfficeReservationDetailPage from './pages/BackOfficeReservationDetailPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 import AdminStoresPage from './pages/AdminStoresPage.jsx';
@@ -60,6 +61,7 @@ export default function App() {
                 <Route index element={<ManagerDashboardPage />} />
                 <Route path="materiels" element={<ManagerMaterialsPage />} />
                 <Route path="reservations" element={<ManagerReservationsPage />} />
+                <Route path="planning" element={<PlanningPage />} />
                 <Route
                   path="reservations/:reservationId"
                   element={
@@ -80,6 +82,7 @@ export default function App() {
                 <Route path="utilisateurs" element={<AdminUsersPage />} />
                 <Route path="materiels" element={<AdminMaterialsPage />} />
                 <Route path="reservations" element={<AdminReservationsPage />} />
+                <Route path="planning" element={<PlanningPage />} />
                 <Route
                   path="reservations/:reservationId"
                   element={
