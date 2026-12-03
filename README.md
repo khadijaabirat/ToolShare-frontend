@@ -149,6 +149,8 @@ Procédure :
 
 Sans compte Render configuré, les jobs `publish` et `deploy` restent valides : `deploy` ignore simplement les hooks absents. L'URL publique dépend donc du compte Render utilisé.
 
+> Si Render demande une carte bancaire, vérifie d'abord que le plan choisi est bien **Free** et non **Starter** : les deux services du `render.yaml` sont déjà déclarés en `plan: free`. Si l'inscription exige malgré tout une carte, ce challenge facultatif reste non réalisé : le rendu obligatoire s'arrête à la publication des deux images sur Docker Hub, déjà effectuée. Pour une démonstration publique temporaire sans hébergement payant, tu peux exposer la pile locale avec un tunnel, par exemple `npx localtunnel --port 8080`, tant que l'ordinateur reste allumé.
+
 ## Données de démonstration
 
 Les comptes suivants ont été créés dans la base locale (mot de passe = rôle + `1234!`) :
