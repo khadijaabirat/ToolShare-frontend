@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/authContext.js';
 import { homeForRole } from '../utils/roles.js';
+import Brand from './Brand.jsx';
 
 // Le menu public. Quand l'utilisateur est connecté, on lui propose son espace.
 export default function Header() {
@@ -8,15 +9,15 @@ export default function Header() {
 
   return (
     <header className="app-header">
-      <Link className="brand" to="/">
-        Tool<span>Share</span>
-      </Link>
+      <Brand />
       <nav className="top-nav" aria-label="Navigation principale">
-        <Link to="/">Accueil</Link>
+        <NavLink to="/" end>
+          Accueil
+        </NavLink>
         {isAuthenticated ? (
-          <Link to={homeForRole(user.role)}>Mon espace</Link>
+          <NavLink to={homeForRole(user.role)}>Mon espace</NavLink>
         ) : (
-          <Link to="/login">Connexion</Link>
+          <NavLink to="/login">Connexion</NavLink>
         )}
       </nav>
     </header>

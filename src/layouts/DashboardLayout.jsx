@@ -1,8 +1,9 @@
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import Brand from '../components/Brand.jsx';
 import { useAuth } from '../context/authContext.js';
 import { ROLES, homeForRole } from '../utils/roles.js';
 
- export default function DashboardLayout() {
+export default function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -12,7 +13,7 @@ import { ROLES, homeForRole } from '../utils/roles.js';
   }
 
   const navItems = [
-    { to: homeForRole(user.role), label: 'Tableau de bord' },
+    { to: homeForRole(user.role), label: 'Tableau de bord', end: true },
   ];
 
   if (user.role === ROLES.CLIENT) {
@@ -34,27 +35,41 @@ import { ROLES, homeForRole } from '../utils/roles.js';
     navItems.push({ to: '/admin/planning', label: 'Planning' });
   }
 
+  const initials = `${user.prenom?.[0] ?? ''}${user.nom?.[0] ?? ''}`.toUpperCase();
+
   return (
     <div className="dashboard-shell">
       <header className="dashboard-header">
-        <Link className="brand" to="/">
-          Tool<span>Share</span>
-        </Link>
-        <div className="user-info">
-          <span className="badge">{user.role}</span>
-          <span>{user.prenom} {user.nom}</span>
-          <button type="button" className="button button-ghost" onClick={handleLogout}>
-            Déconnexion
-          </button>
+        <div className="dashboard-header-inner">
+          <Brand />
+          <div className="user-info">
+            <span className="badge badge-role">{user.role}</span>
+            <span className="user-identity">
+              <span className="avatar" aria-hidden="true">
+                {initials || 'TS'}
+              </span>
+              <span>
+                {user.prenom} {user.nom}
+              </span>
+            </span>
+            <button
+              type="button"
+              className="button button-ghost button-small"
+              onClick={handleLogout}
+            >
+              Déconnexion
+            </button>
+          </div>
         </div>
       </header>
 
       <div className="dashboard-body">
         <nav className="dashboard-nav" aria-label="Navigation de l’espace">
+          <p className="nav-hint">Navigation</p>
           {navItems.map((item) => (
-            <Link key={item.to} to={item.to}>
+            <NavLink key={item.to} to={item.to} end={item.end}>
               {item.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
         <main className="dashboard-content">
