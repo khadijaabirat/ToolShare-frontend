@@ -3,9 +3,7 @@ export function getId(item) {
   return item?.id ?? item?._id;
 }
 
-// Le backend n'est pas homogène : login/profile renvoient "id", les listes "_id".
-// Cette fonction garantit un identifiant unique côté frontend.
-export function normalizeUser(user = {}) {
+ export function normalizeUser(user = {}) {
   return {
     id: getId(user),
     nom: user.nom ?? '',
@@ -17,8 +15,6 @@ export function normalizeUser(user = {}) {
   };
 }
 
-// Toutes les erreurs du backend ont un champ "message". On le récupère,
-// avec un texte de secours si le serveur est injoignable.
-export function getErrorMessage(error, fallback = 'Une erreur est survenue.') {
+ export function getErrorMessage(error, fallback = 'Une erreur est survenue.') {
   return error?.response?.data?.message || fallback;
 }

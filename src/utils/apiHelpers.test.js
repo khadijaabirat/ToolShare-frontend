@@ -1,7 +1,6 @@
 import { getId, getErrorMessage, normalizeUser } from './apiHelpers.js';
 
-// Les "helpers" sont de petites fonctions pures : les tester est simple et rapide.
-describe('getId', () => {
+ describe('getId', () => {
   test('accepte un identifiant déjà sous forme de texte', () => {
     expect(getId('abc123')).toBe('abc123');
   });

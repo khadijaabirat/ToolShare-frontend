@@ -30,19 +30,16 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Routes publiques */}
-          <Route element={<PublicLayout />}>
+           <Route element={<PublicLayout />}>
             <Route index element={<HomePage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="acces-refuse" element={<AccessDeniedPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          {/* Routes privées : cette première garde exige une connexion */}
-          <Route element={<ProtectedRoute />}>
+           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
-              {/* Chaque espace vérifie en plus le rôle, puis imbrique ses pages */}
-              <Route
+               <Route
                 path="client"
                 element={<ProtectedRoute allowedRoles={[ROLES.CLIENT]} />}
               >
